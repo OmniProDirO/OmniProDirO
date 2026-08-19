@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniDIRO — Vi-Per Fiction</title>
+<meta name="description" content="Vi-Per Fiction, an OmniDIRO imprint. Home of the Feral Vows series and the worlds of Vi-Per Media.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper: #ece3d0;
+    --paper-deep: #e2d6bd;
+    --ink: #201c17;
+    --ink-soft: #4a4137;
+    --oxblood: #6f1d18;
+    --oxblood-bright: #8f2a22;
+    --violet: #38325a;
+    --rule: #b7c2d4;
+    --gold: #9c7635;
+    --paper-shadow: rgba(32,28,23,0.14);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 37px,
+        var(--rule) 37px,
+        var(--rule) 38px
+      ),
+      var(--paper);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: 'EB Garamond', serif;
+    font-size: 19px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--oxblood); color: var(--paper); }
+
+  .grain{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 1000;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- HERO ---------- */
+
+  .hero{
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 28px 60px;
+    position: relative;
+  }
+
+  .halo-holder{
+    width: 168px;
+    height: 168px;
+    margin-bottom: 34px;
+    position: relative;
+  }
+
+  .halo-holder svg{ width: 100%; height: 100%; display:block; }
+
+  .blade{
+    transform-origin: 100px 100px;
+    transition: transform 1.4s cubic-bezier(.16,1,.3,1);
+  }
+  .halo-holder.closed .blade{ transform: rotate(0deg) scale(0.35); opacity: 0; }
+  .halo-holder.open .blade{ transform: rotate(0deg) scale(1); opacity: 1; }
+
+  .sigil-node{
+    transition: transform 1s cubic-bezier(.16,1,.3,1) 0.5s, opacity 0.8s ease 0.5s;
+    transform-origin: 100px 24px;
+  }
+  .halo-holder.closed .sigil-node{ opacity: 0; transform: translateY(-14px); }
+  .halo-holder.open .sigil-node{ opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .blade, .sigil-node{ transition: none !important; }
+  }
+
+  .wordmark{
+    font-family: 'UnifrakturCook', serif;
+    font-size: clamp(48px, 11vw, 82px);
+    color: var(--ink);
+    margin: 0 0 6px;
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+
+  .wordmark span{ color: var(--oxblood); }
+
+  .imprint-line{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 8px 0 30px;
+  }
+
+  .tagline{
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    max-width: 480px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .scroll-cue{
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0.6;
+  }
+  .scroll-cue::after{
+    content: "";
+    display: block;
+    width: 1px;
+    height: 26px;
+    background: var(--ink-soft);
+    margin: 8px auto 0;
+    animation: dropline 2.4s ease-in-out infinite;
+  }
+  @keyframes dropline{
+    0%,100%{ transform: scaleY(0.3); opacity: 0.3; }
+    50%{ transform: scaleY(1); opacity: 0.8; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+
+  section{
+    padding: 90px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-head{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  h2{
+    font-family: 'UnifrakturCook', serif;
+    font-weight: 400;
+    font-size: 34px;
+    margin: 0;
+    color: var(--violet);
+  }
+
+  /* ---------- RELEASE CARD ---------- */
+
+  .release-card{
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 36px 32px;
+    position: relative;
+    box-shadow: 0 18px 40px -24px var(--paper-shadow);
+  }
+
+  .release-card::before{
+    content:"";
+    position:absolute;
+    top:0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--oxblood);
+  }
+
+  .release-series{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin: 0 0 10px;
+  }
+
+  .release-title{
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+    font-size: 30px;
+    margin: 0 0 4px;
+    line-height: 1.15;
+  }
+
+  .release-subtitle{
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 17px;
+    margin: 0 0 20px;
+  }
+
+  .release-hook{
+    font-size: 19px;
+    margin: 0 0 26px;
+  }
+
+  .release-hook em{ font-style: italic; color: var(--oxblood-bright); }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 22px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+    border-radius: 1px;
+    transition: background 0.25s ease, color 0.25s ease;
+    cursor: pointer;
+  }
+
+  .btn:hover{ background: var(--ink); color: var(--paper); }
+
+  .btn-primary{
+    background: var(--oxblood);
+    border-color: var(--oxblood);
+    color: var(--paper);
+  }
+  .btn-primary:hover{ background: var(--oxblood-bright); border-color: var(--oxblood-bright); color: var(--paper); }
+
+  .btn-row{ display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* ---------- EXCLUSIVE / CAPTURE ---------- */
+
+  .exclusive{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .exclusive-copy p{ margin: 0 0 16px; }
+
+  .exclusive-copy .lede{
+    font-size: 21px;
+    color: var(--violet);
+  }
+
+  .capture-box{
+    background: var(--ink);
+    color: var(--paper);
+    padding: 34px 30px;
+    border-radius: 2px;
+  }
+
+  .capture-box .eyebrow{ color: var(--gold); }
+
+  .capture-box h3{
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+    font-size: 22px;
+    margin: 10px 0 14px;
+  }
+
+  .capture-box p{
+    color: #cfc7b8;
+    font-size: 16px;
+    margin: 0 0 22px;
+  }
+
+  form{ display: flex; gap: 10px; flex-wrap: wrap; }
+
+  input[type="email"]{
+    flex: 1 1 220px;
+    padding: 13px 16px;
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    border: 1px solid #55503f;
+    background: #2a251d;
+    color: var(--paper);
+    border-radius: 1px;
+  }
+
+  input[type="email"]::placeholder{ color: #8a8168; }
+  input[type="email"]:focus{ outline: 2px solid var(--gold); outline-offset: 1px; }
+
+  .capture-box .btn-primary{
+    flex: 0 0 auto;
+    border: none;
+  }
+
+  .form-note{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: #8a8168;
+    margin-top: 14px !important;
+  }
+
+  .form-success{
+    display: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    margin-top: 14px;
+  }
+
+  /* ---------- FOOTER ---------- */
+
+  footer{
+    padding: 60px 0 90px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .footer-mark{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .footer-mark svg{ width: 30px; height: 30px; }
+
+  .footer-mark span{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .footer-links{
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .footer-links a{
+    text-decoration: none;
+    color: var(--ink-soft);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .footer-links a:hover{ color: var(--oxblood); border-color: var(--oxblood); }
+
+  .footer-fine{
+    margin-top: 30px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    max-width: 520px;
+  }
+
+  @media (min-width: 640px){
+    .exclusive{ grid-template-columns: 1.1fr 1fr; align-items: start; }
+    body{ font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="border-top:none; padding-top: 60px;">
+  <div class="halo-holder closed" id="halo">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <!-- aperture blades -->
+      <g stroke="#201c17" stroke-width="4" fill="none">
+        <path class="blade" d="M100,40 A60,60 0 0,1 152,70" stroke-linecap="round"/>
+        <path class="blade" d="M152,70 A60,60 0 0,1 152,130" stroke-linecap="round"/>
+        <path class="blade" d="M152,130 A60,60 0 0,1 100,160" stroke-linecap="round"/>
+        <path class="blade" d="M100,160 A60,60 0 0,1 48,130" stroke-linecap="round"/>
+        <path class="blade" d="M48,130 A60,60 0 0,1 48,70" stroke-linecap="round"/>
+        <path class="blade" d="M48,70 A60,60 0 0,1 100,40" stroke-linecap="round"/>
+      </g>
+      <circle cx="100" cy="100" r="46" fill="none" stroke="#6f1d18" stroke-width="2.5"/>
+      <!-- I x O media vector -->
+      <g stroke="#38325a" stroke-width="3" fill="none">
+        <line x1="76" y1="86" x2="76" y2="114"/>
+        <rect x="88" y="84" width="24" height="32" />
+        <line x1="124" y1="84" x2="124" y2="116"/>
+        <path d="M96,92 L112,100 L96,108 Z" fill="#38325a" stroke="none"/>
+      </g>
+      <!-- sigil node -->
+      <g class="sigil-node">
+        <circle cx="100" cy="24" r="13" fill="#ece3d0" stroke="#201c17" stroke-width="2.5"/>
+        <path d="M93,19 L100,29 L107,19" stroke="#38325a" stroke-width="1.8" fill="none"/>
+        <line x1="100" y1="20" x2="100" y2="29" stroke="#6f1d18" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+
+  <p class="eyebrow" style="margin-bottom:16px;">Vi-Per Fiction · an OmniDIRO Imprint</p>
+  <h1 class="wordmark">Omni<span>DIRO</span></h1>
+  <p class="tagline">Every vow is written in blood and fire.</p>
+
+  <div class="scroll-cue">Enter</div>
+</section>
+
+<!-- ================= CURRENT RELEASE ================= -->
+<section class="wrap">
+  <div class="section-head">
+    <h2>Current Release</h2>
+    <span class="eyebrow">Feral Vows — Book One</span>
+  </div>
+
+  <article class="release-card">
+    <p class="release-series">Feral Vows, Book One</p>
+    <h3 class="release-title">Claimed to Heal the Alpha's Heir</h3>
+    <p class="release-subtitle">A Steamy Paranormal Shifter Enemies-to-Lovers Single Dad Romance</p>
+    <p class="release-hook">He should have killed me the night we met. Instead, his daughter is dying — and only I can save her. <em>Everything after that is the vow neither of us can break.</em></p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Read on Amazon</a>
+      <a class="btn" href="#exclusive">The Bonus Scene ↓</a>
+    </div>
+  </article>
+</section>
+
+<!-- ================= EXCLUSIVE / CAPTURE ================= -->
+<section class="wrap" id="exclusive">
+  <div class="section-head">
+    <h2>Beyond the Page</h2>
+  </div>
+
+  <div class="exclusive">
+    <div class="exclusive-copy">
+      <p class="lede">There's a scene the book doesn't show you.</p>
+      <p>The first night Kael and Elara stood on the other side of the mate-bond — no war at their backs, no curse left to break. Just the two of them, and everything the vow finally let them say.</p>
+      <p>It isn't in the book. It never will be. It's held here, for the readers who came looking for it.</p>
+    </div>
+
+    <div class="capture-box">
+      <p class="eyebrow">Exclusive · Unpublished</p>
+      <h3>Unlock the bonus scene</h3>
+      <p>Leave your email below and the scene comes straight to you — along with first word on new Vi-Per Fiction releases, nothing else.</p>
+      <form id="capture-form">
+        <input type="email" id="capture-email" placeholder="you@email.com" required aria-label="Email address">
+        <button type="submit" class="btn btn-primary">Send It</button>
+      </form>
+      <p class="form-note">No spam. Unsubscribe any time.</p>
+      <p class="form-success" id="capture-success">✓ You're in. Check your inbox shortly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="wrap">
+  <div class="footer-mark">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke="#4a4137" stroke-width="3" fill="none">
+        <path d="M50,20 A30,30 0 0,1 78,38" stroke-linecap="round"/>
+        <path d="M78,38 A30,30 0 0,1 78,62" stroke-linecap="round"/>
+        <path d="M78,62 A30,30 0 0,1 50,80" stroke-linecap="round"/>
+        <path d="M50,80 A30,30 0 0,1 22,62" stroke-linecap="round"/>
+        <path d="M22,62 A30,30 0 0,1 22,38" stroke-linecap="round"/>
+        <path d="M22,38 A30,30 0 0,1 50,20" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <span>Vi-Per Fiction</span>
+  </div>
+
+  <nav class="footer-links">
+    <a href="#" target="_blank" rel="noopener">Amazon</a>
+    <a href="#" target="_blank" rel="noopener">Reddit</a>
+    <a href="mailto:theficfolks@gmail.com">Contact</a>
+  </nav>
+
+  <p class="footer-fine">Vi-Per Fiction is a faceless-authorship imprint under OmniDIRO. The work speaks; the names behind it stay quiet by design. All titles are original works of fiction.</p>
+</footer>
+
+<script>
+  // Halo reveal on load
+  window.addEventListener('DOMContentLoaded', () => {
+    const halo = document.getElementById('halo');
+    requestAnimationFrame(() => {
+      setTimeout(() => halo.classList.replace('closed','open'), 150);
+    });
+  });
+
+  // Capture form — front-end only for now.
+  // TODO: replace this handler with your email-service endpoint
+  // (e.g. MailerLite form action) once that account is set up.
+  const form = document.getElementById('capture-form');
+  const success = document.getElementById('capture-success');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('capture-email').value;
+    console.log('Capture (wire to email service):', email);
+    form.style.display = 'none';
+    success.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
